@@ -3,6 +3,10 @@
 Can a drone remember an obstacle after it disappears from stereo depth? I train a recurrent controller
 with reinforcement learning and compare it with a matched controller whose memory resets at every step.
 
+<p align="center">
+  <img src="docs/figures/best_model_weave.gif" width="720" alt="A simulated drone weaves between tree trunks, with a depth visualization in the lower left.">
+</p>
+
 This repository contains the policy networks, PPO learner, procedural environments, and selected experiment records.
 The examples below run on a CPU with synthetic inputs. All reported flight results are from simulation.
 
