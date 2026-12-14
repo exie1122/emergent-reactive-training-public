@@ -1,0 +1,59 @@
+{
+  "run_name": "rt_fork_route_control_seed20260932_20260914",
+  "policy": "gru",
+  "seed": 20260932,
+  "deterministic": true,
+  "num_envs": 8,
+  "rollout_steps": 256,
+  "total_steps": 150000,
+  "max_minutes": 15,
+  "checkpoint_every_steps": 100000,
+  "checkpoint_steps": [
+    120000,
+    150000
+  ],
+  "families": [
+    "room",
+    "corridor"
+  ],
+  "split": "train",
+  "learning_rate": 0.0003,
+  "gamma": 0.99,
+  "lam": 0.95,
+  "clip": 0.2,
+  "epochs": 4,
+  "burn_in": 0,
+  "train_length": 256,
+  "env_minibatches": 8,
+  "value_coefficient": 0.5,
+  "entropy_coefficient": 0.004,
+  "max_grad_norm": 0.5,
+  "env": {
+    "max_steps": 800,
+    "profile": "nominal",
+    "attitude_gain": 4.0,
+    "velocity_gain": 0.5,
+    "comm_delay": 0.06,
+    "visual_dropout": 0.03,
+    "altitude": 1.5,
+    "reward": {
+      "progress": 4.0,
+      "tracking": 0.15,
+      "effort": 0.01,
+      "smooth": 0.02,
+      "time": 0.02,
+      "collision": 180.0,
+      "success": 40.0,
+      "alive": 0.0
+    },
+    "scene_cache_limit": 32,
+    "stereo_mode": "natural",
+    "memory_task_fraction": 0.0,
+    "fork_task_fraction": 1.0,
+    "fork_task_variant": "far",
+    "fork_task_guided": true
+  },
+  "pre_tanh_penalty": 0.001,
+  "target_kl": 0.0,
+  "gru_memoryless": true
+}

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "status": "two_families_implemented_five_planned",
+  "objective": "Broad closed-loop environments for probing emergent perceptual-risk representations; CWSF qualification is the user's project objective.",
+  "families": [
+    {
+      "id": "controlled_rooms",
+      "status": "implemented_initial",
+      "features": [
+        "walls",
+        "doorways",
+        "paired_clear_blocked_paths"
+      ],
+      "generator": "tools/visfly_stereo/rt/scenes.py:_room_scene",
+      "evidence": "runs/rt_scene_verification/report.json",
+      "scope": "rectangular room, one partition wall with a doorway, 2-4 crates/pillars; paired clear and blocked paths are present but matched pairs are not yet generated as an explicit control"
+    },
+    {
+      "id": "corridors_junctions",
+      "status": "implemented_initial",
+      "features": [
+        "blind_corners",
+        "intersections",
+        "occlusions"
+      ],
+      "generator": "tools/visfly_stereo/rt/scenes.py:_corridor_scene",
+      "evidence": "runs/rt_scene_verification/report.json",
+      "scope": "straight corridor with a left/right dead-end turn and an optional occluder at the corner; junctions with more than one branch are not implemented"
+    },
+    {
+      "id": "offices_workshops",
+      "status": "planned",
+      "features": [
+        "desks",
+        "shelves",
+        "chair_legs",
+        "mixed_clutter"
+      ]
+    },
+    {
+      "id": "warehouse_aisles",
+      "status": "planned",
+      "features": [
+        "repeated_racks",
+        "pallets",
+        "alternate_routes"
+      ]
+    },
+    {
+      "id": "forest_garden",
+      "status": "planned",
+      "features": [
+        "trunks",
+        "branches",
+        "foliage"
+      ]
+    },
+    {
+      "id": "open_isolated_hazards",
+      "status": "planned",
+      "features": [
+        "wires",
+        "poles",
+        "background_distance"
+      ]
+    },
+    {
+      "id": "dynamic_occluding",
+      "status": "planned",
+      "features": [
+        "moving_obstacles",
+        "opening_gaps",
+        "temporary_occlusion"
+      ]
+    }
+  ],
+  "independent_variation_axes": [
+    "texture_contrast",
+    "pattern_repetition",
+    "thin_obstacle_visibility",
+    "lighting_noise",
+    "motion_blur",
+    "specular_glare",
+    "occlusion",
+    "frame_loss_timing",
+    "misalignment"
+  ],
+  "labels": {
+    "training_uncertainty_supervision": false,
+    "ground_truth_failure_labels": "evaluation_and_frozen_probes_only"
+  },
+  "split_policy": {
+    "unit": "whole_episodes_and_assets",
+    "separate_seeds": [
+      "geometry",
+      "appearance",
+      "noise",
+      "dynamics"
+    ],
+    "freeze_holdouts_before_training": true,
+    "implemented_seed_ranges": {
+      "train": [
+        0,
+        4000
+      ],
+      "dev": [
+        100000,
+        100400
+      ],
+      "holdout": [
+        200000,
+        200400
+      ],
+      "appearance_offset": 500000,
+      "noise_offset": 900000,
+      "holdout_status": "reserved and unused in the first training milestone"
+    }
+  },
+  "training_mixture_weights": null,
+  "fair_deadline": null,
+  "note": "Two of seven families are implemented as initial versions with measured stereo-failure evidence; the remaining five are still design-only. Weights, seeds and difficulty ranges for the full catalog are still unspecified. Existing textured room demos are not validated implementations of this catalog.",
+  "implemented_visual_axes": {
+    "texture_contrast": {
+      "variants": [
+        "rich",
+        "low_contrast"
+      ],
+      "status": "implemented",
+      "measured": "valid fraction falls from ~0.47 to 0.07-0.15 and 50-61% of accepted pixels are wrong by >2 px"
+    },
+    "pattern_repetition": {
+      "variants": [
+        "repeated"
+      ],
+      "status": "implemented",
+      "measured": "valid fraction stays ~0.36-0.43 while 16-20% of accepted pixels are wrong and ~12% are false free space"
+    },
+    "lighting_noise": {
+      "status": "partial",
+      "note": "the existing nominal image-noise augmentation only; no lighting model"
+    },
+    "thin_obstacle_visibility": {
+      "status": "planned"
+    },
+    "motion_blur": {
+      "status": "planned"
+    },
+    "specular_glare": {
+      "status": "planned"
+    },
+    "occlusion": {
+      "status": "partial",
+      "note": "corridor corner occluders only"
+    },
+    "frame_loss_timing": {
+      "status": "implemented",
+      "note": "one-frame visual latency plus 3% frame repeat"
+    },
+    "misalignment": {
+      "status": "implemented",
+      "note": "existing misalignment model"
+    }
+  }
+}

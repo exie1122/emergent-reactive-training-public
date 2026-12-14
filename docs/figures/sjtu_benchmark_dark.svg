@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="237.6pt" viewBox="0 0 576 237.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T09:51:48.824469</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.8.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 237.6
+L 576 237.6
+L 576 0
+L 0 0
+z
+" style="fill: #0d1117"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 102.14 196.62
+L 564.12 196.62
+L 564.12 65.96
+L 102.14 65.96
+z
+" style="fill: #0d1117"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 102.14 196.62
+L 102.14 65.96
+" clip-path="url(#pa352140811)" style="fill: none; stroke: #30363d; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="fill: #9c9c9c; font: 11px 'DejaVu Sans'; text-anchor: middle" x="102.14" y="208.478281" transform="rotate(-0 102.14 208.478281)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 202.935636 196.62
+L 202.935636 65.96
+" clip-path="url(#pa352140811)" style="fill: none; stroke: #30363d; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="fill: #9c9c9c; font: 11px 'DejaVu Sans'; text-anchor: middle" x="202.935636" y="208.478281" transform="rotate(-0 202.935636 208.478281)">6</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 303.731273 196.62
+L 303.731273 65.96
+" clip-path="url(#pa352140811)" style="fill: none; stroke: #30363d; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="fill: #9c9c9c; font: 11px 'DejaVu Sans'; text-anchor: middle" x="303.731273" y="208.478281" transform="rotate(-0 303.731273 208.478281)">12</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 404.526909 196.62
+L 404.526909 65.96
+" clip-path="url(#pa352140811)" style="fill: none; stroke: #30363d; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="fill: #9c9c9c; font: 11px 'DejaVu Sans'; text-anchor: middle" x="404.526909" y="208.478281" transform="rotate(-0 404.526909 208.478281)">18</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 505.322545 196.62
+L 505.322545 65.96
+" clip-path="url(#pa352140811)" style="fill: none; stroke: #30363d; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="fill: #9c9c9c; font: 11px 'DejaVu Sans'; text-anchor: middle" x="505.322545" y="208.478281" transform="rotate(-0 505.322545 208.478281)">24</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="fill: #9c9c9c; font: 11px 'DejaVu Sans'; text-anchor: middle" x="333.13" y="223.124219" transform="rotate(-0 333.13 223.124219)">Successful flights out of 24 doorway cases, same stereo depth for both</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="fill: #efefef; font: 11px 'DejaVu Sans'; text-anchor: end" x="98.64" y="95.340148" transform="rotate(-0 98.64 95.340148)">0.5 m/s request</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="fill: #efefef; font: 11px 'DejaVu Sans'; text-anchor: end" x="98.64" y="175.598133" transform="rotate(-0 98.64 175.598133)">1.0 m/s request</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 102.14 71.899091
+L 505.322545 71.899091
+L 505.322545 89.555848
+L 102.14 89.555848
+z
+" clip-path="url(#pa352140811)" style="fill: #338ced"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 102.14 152.157076
+L 505.322545 152.157076
+L 505.322545 169.813833
+L 102.14 169.813833
+z
+" clip-path="url(#pa352140811)" style="fill: #338ced"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 102.14 92.766167
+L 354.129091 92.766167
+L 354.129091 110.422924
+L 102.14 110.422924
+z
+" clip-path="url(#pa352140811)" style="fill: #e76624"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 102.14 173.024152
+L 387.727636 173.024152
+L 387.727636 190.680909
+L 102.14 190.680909
+z
+" clip-path="url(#pa352140811)" style="fill: #e76624"/>
+   </g>
+   <g id="text_9">
+    <text style="fill: #efefef; font: 10px 'DejaVu Sans'; text-anchor: start" x="511.202291" y="83.486844" transform="rotate(-0 511.202291 83.486844)">24 / 24</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #efefef; font: 10px 'DejaVu Sans'; text-anchor: start" x="511.202291" y="163.74483" transform="rotate(-0 511.202291 163.74483)">24 / 24</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #efefef; font: 10px 'DejaVu Sans'; text-anchor: start" x="360.008836" y="104.35392" transform="rotate(-0 360.008836 104.35392)">15 / 24</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #efefef; font: 10px 'DejaVu Sans'; text-anchor: start" x="393.607382" y="184.611906" transform="rotate(-0 393.607382 184.611906)">17 / 24</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #efefef; font: 13px 'DejaVu Sans'; text-anchor: start" x="102.14" y="21.96" transform="rotate(-0 102.14 21.96)">Doorway benchmark: ours vs SJTU / DiffPhysDrone</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_7">
+     <path d="M 107.84 45.051094
+L 117.34 45.051094
+L 117.34 36.548594
+L 107.84 36.548594
+z
+" style="fill: #338ced"/>
+    </g>
+    <g id="text_14">
+     <text style="fill: #efefef; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="124.94" y="44.053594" transform="rotate(-0 124.94 44.053594)">Ours</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 107.84 59.281797
+L 117.34 59.281797
+L 117.34 50.779297
+L 107.84 50.779297
+z
+" style="fill: #e76624"/>
+    </g>
+    <g id="text_15">
+     <text style="fill: #efefef; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="124.94" y="58.284297" transform="rotate(-0 124.94 58.284297)">SJTU / DiffPhysDrone (released checkpoint)</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa352140811">
+   <rect x="102.14" y="65.96" width="461.98" height="130.66"/>
+  </clipPath>
+ </defs>
+</svg>

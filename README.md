@@ -1,0 +1,89 @@
+<h1 align="center">Emergent Reactive Training</h1>
+
+Can a drone remember an obstacle after it disappears from stereo depth? I train a recurrent controller
+with reinforcement learning and compare it with a matched controller whose memory resets at every step.
+
+This repository contains the policy networks, PPO learner, procedural environments, and selected experiment records.
+The examples below run on a CPU with synthetic inputs. All reported flight results are from simulation.
+
+## Results (October 15, 2026)
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/lowcontrast_benchmark_dark.svg">
+  <img src="docs/figures/lowcontrast_benchmark_light.svg" width="720" alt="Successful flights out of 96 held-out forest layouts. Low contrast: learned 41.3, best classical 12. Repeated pattern: learned 72.3, best classical 63. Rich texture: learned 73.3, best classical 87.">
+</picture>
+</p>
+
+The October benchmark used 96 held-out forest layouts. The policy used a velocity estimator trained with
+true velocity as its only supervised target. The classical controllers received exact position and velocity.
+On low-contrast bark, stereo depth often failed.
+
+- The learned policy averaged 41.3 finishes out of 96 across three checkpoints.
+- The classical planner chosen before the test (VFH+ with a remembered map, given exact position and velocity)
+  succeeded on 4. The difference is significant at p < 0.00001.
+- The best classical result was 12, from a stronger stereo front end I built for this test.
+- With a perfect map, 88 of the 96 layouts are flyable.
+
+The best classical planner won on rich textures (87 against 73.3). The learned policy led on repeated patterns
+(72.3 against 63). The [benchmark report](docs/audits/LOWCONTRAST_BENCHMARK_RESULT_20261015.md)
+describes the comparisons and their limits.
+
+These results apply to the historical forest layouts. A later check found straight paths through some forest
+generators that a controller could follow without camera input. A finish count alone cannot establish use of vision
+or memory.
+
+## Memory tests
+
+- The tests with hidden trunks, branched forests and falling snow found no clear benefit from memory
+  ([snow test](docs/audits/RT_SNOW_FLIGHT_RESULT_20261125.md), November 25).
+- The controller has not flown on the real aircraft yet ([defect 40](docs/defects/DEFECT_040.md)).
+
+## Observed behaviour
+
+These observations alone do not establish that the policy uses memory.
+
+- It brakes near obstacles ([behaviour tests](docs/RT_BEHAVIOR_FULL_RESULTS_20260909.md)).
+- It weaves between trunks.
+- It hovers or stops short when the reward makes that a better bet than risking a crash
+  ([analysis](docs/audits/RT_HOVER_ANALYSIS_20261123.md)).
+- Given two doors, it always takes the same one and only succeeds when the other is blocked
+  ([result](docs/audits/RT_GENERALIST_RESULT_20261021.md)).
+- A probe could decode a hidden trunk’s location from some recurrent models ([decode](docs/audits/RT_HIDE_MEMORY_DECODE_RESULT_20261022.md)),
+  but none has been shown to use that to fly better.
+
+## Comparison with DiffPhysDrone (September 2026)
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/sjtu_benchmark_dark.svg">
+  <img src="docs/figures/sjtu_benchmark_light.svg" width="720" alt="Doorway successes out of 24, both on our stereo depth. At a 0.5 m/s request: ours 24, SJTU / DiffPhysDrone 15. At 1.0 m/s: ours 24, SJTU / DiffPhysDrone 17.">
+</picture>
+</p>
+
+I flew SJTU's released DiffPhysDrone checkpoint zero-shot in my simulator through an adapter, so this measures how
+well it transfers to my setup rather than how good it is in its own
+([details](docs/audits/RT_DIFFPHYS_SPEED_CORRECTION_RESULT_20260923.md)).
+
+## Try it locally
+
+Use Python 3.10 or later in a virtual environment. From the repository root, run
+
+```bash
+python -m pip install -r requirements.txt
+python tools/visfly_stereo/rt/check_snapshot.py
+python tools/visfly_stereo/rt/test_low_contrast_mild.py
+```
+
+The first check compares the recurrent policy and its memoryless control on synthetic input and generates a forest layout.
+The second checks texture generation and the evaluation suite. Neither command trains a model.
+
+## Scope of this snapshot
+
+- [Policy networks](tools/visfly_stereo/rt/models.py) and [PPO](tools/visfly_stereo/rt/ppo.py) operate on prepared tensors.
+- [Forest tasks](tools/visfly_stereo/rt/forest_task.py) and [scene geometry](tools/visfly_stereo/rt/scenes.py) generate simulated layouts. The general scene generator uses an illustrative stripe spacing.
+- [Experiment configurations](configs/) are historical references with backend selection removed.
+- [Research hypothesis](docs/HYPOTHESIS.md) describes the memory comparison and the separate velocity estimation work.
+
+Camera processing, the integrated flight simulator, aircraft software, weights and raw flight records are outside
+this release. The reported benchmarks cannot be reproduced end to end from this snapshot.

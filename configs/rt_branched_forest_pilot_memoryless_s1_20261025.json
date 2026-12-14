@@ -1,0 +1,91 @@
+{
+  "run_name": "rt_branched_forest_pilot_memoryless_s1_20261025",
+  "policy": "gru",
+  "gru_memoryless": true,
+  "seed": 20261211,
+  "deterministic": true,
+  "num_envs": 8,
+  "rollout_steps": 256,
+  "total_steps": 600000,
+  "max_minutes": 600,
+  "checkpoint_every_steps": 25000,
+  "checkpoint_steps": [
+    100000,
+    200000,
+    300000,
+    400000,
+    480000,
+    590000,
+    595000,
+    600000
+  ],
+  "families": [
+    "room",
+    "corridor"
+  ],
+  "split": "train",
+  "learning_rate": 0.0003,
+  "gamma": 0.999,
+  "lam": 0.95,
+  "clip": 0.2,
+  "epochs": 4,
+  "burn_in": 0,
+  "train_length": 256,
+  "env_minibatches": 8,
+  "value_coefficient": 0.5,
+  "entropy_coefficient": 0.004,
+  "max_grad_norm": 0.5,
+  "env": {
+    "max_steps": 644,
+    "profile": "nominal",
+    "attitude_gain": 4.0,
+    "velocity_gain": 0.5,
+    "comm_delay": 0.06,
+    "visual_dropout": 0.03,
+    "altitude": 1.5,
+    "reward": {
+      "progress": 2.5,
+      "tracking": 0.03,
+      "effort": 0.001,
+      "smooth": 0.001,
+      "time": 0.01,
+      "alive": 0.0,
+      "collision": 100.0,
+      "success": 36.0
+    },
+    "scene_cache_limit": 32,
+    "stereo_mode": "natural",
+    "forest_task_fraction": 1.0,
+    "forest_task_speed": 1.0,
+    "success_mode": "budget",
+    "success_budget_rho": 0.05,
+    "forest_task_stand": "mkrf_young",
+    "observation": {
+      "width": 80,
+      "height": 40,
+      "variance": false
+    },
+    "stereo_timing": "legacy_current_validity",
+    "forest_task_branches": {},
+    "fast_physics": true
+  },
+  "pre_tanh_penalty": 0.001,
+  "target_kl": 0.0,
+  "resume": null,
+  "encoder": "multiscale",
+  "action_contract": [
+    {
+      "family": "forest_corridor_v2",
+      "requested_speed_mps": 1.0,
+      "forward_limit": 1.5,
+      "lateral_limit": 1.0,
+      "ratio": 0.6666666666666666,
+      "ok": true
+    }
+  ],
+  "learning_rate_decay": {
+    "start_step": 480000,
+    "end_step": 600000,
+    "final_learning_rate": 0.0
+  }
+}

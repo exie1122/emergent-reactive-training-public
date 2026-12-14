@@ -1,0 +1,93 @@
+{
+  "run_name": "rt_cue_delay_c30_sighted_recurrent_s2_20261024",
+  "policy": "gru",
+  "gru_memoryless": false,
+  "seed": 20261112,
+  "deterministic": true,
+  "num_envs": 8,
+  "rollout_steps": 256,
+  "total_steps": 600000,
+  "max_minutes": 720,
+  "checkpoint_every_steps": 25000,
+  "checkpoint_steps": [
+    100000,
+    200000,
+    300000,
+    400000,
+    480000,
+    590000,
+    595000,
+    600000
+  ],
+  "families": [
+    "office"
+  ],
+  "split": "train",
+  "learning_rate": 0.0003,
+  "gamma": 0.999,
+  "lam": 0.95,
+  "clip": 0.2,
+  "epochs": 4,
+  "burn_in": 0,
+  "train_length": 256,
+  "env_minibatches": 8,
+  "value_coefficient": 0.5,
+  "entropy_coefficient": 0.004,
+  "max_grad_norm": 0.5,
+  "env": {
+    "max_steps": 500,
+    "profile": "nominal",
+    "attitude_gain": 4.0,
+    "velocity_gain": 0.5,
+    "comm_delay": 0.06,
+    "visual_dropout": 0.03,
+    "altitude": 1.5,
+    "reward": {
+      "progress": 2.5,
+      "tracking": 0.03,
+      "effort": 0.001,
+      "smooth": 0.001,
+      "time": 0.01,
+      "alive": 0.0,
+      "collision": 30.0,
+      "success": 36.0
+    },
+    "scene_cache_limit": 32,
+    "stereo_mode": "natural",
+    "success_mode": "budget",
+    "success_budget_rho": 0.05,
+    "observation": {
+      "width": 80,
+      "height": 40,
+      "variance": false
+    },
+    "fork_task_fraction": 1.0,
+    "fork_task_guidance_mode": "velocity",
+    "fork_task_guided": false,
+    "fork_task_layout": "hidden_doors",
+    "fork_task_plug_textures": [
+      "rich",
+      "low_contrast",
+      "repeated"
+    ],
+    "fork_task_variant": "hidden",
+    "fork_task_velocity_speed": 0.5,
+    "terminal_plane": {
+      "offset_m": 0.8
+    },
+    "rails": {
+      "release_before_wall_m": 0.6,
+      "forward_mps": 0.5
+    },
+    "previous_action_input": false
+  },
+  "pre_tanh_penalty": 0.001,
+  "target_kl": 0.0,
+  "resume": null,
+  "encoder": "multiscale",
+  "learning_rate_decay": {
+    "start_step": 480000,
+    "end_step": 600000,
+    "final_learning_rate": 0.0
+  }
+}

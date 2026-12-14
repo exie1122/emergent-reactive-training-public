@@ -1,0 +1,7 @@
+numpy
+torch
+trimesh
+opencv-python-headless
+Pillow
+scipy
+matplotlib
