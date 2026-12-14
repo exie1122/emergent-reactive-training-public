@@ -10,6 +10,16 @@ with reinforcement learning and compare it with a matched controller whose memor
 This repository contains the policy networks, PPO learner, procedural environments, and selected experiment records.
 The examples below run on a CPU with synthetic inputs. All reported flight results are from simulation.
 
+## Hardware showcase
+
+<p align="center">
+  <a href="https://ethanxyz.com/#teardown">
+    <img src="https://ethanxyz.com/media/depth-camera/teardown-poster.webp" width="720" alt="Open the interactive 3D teardown of the quadcopter and its front-mounted stereo camera">
+  </a>
+  <br>
+  <a href="https://ethanxyz.com/#teardown"><strong>Explore the drone in 3D →</strong></a>
+</p>
+
 ## Results (October 15, 2026)
 
 <p align="center">
