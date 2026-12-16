@@ -56,12 +56,13 @@ or memory.
 </picture>
 </p>
 
-The newest model was trained on all four bark textures. Its forest layouts were rebuilt to close the straight paths
-mentioned above. I chose it with a rule fixed before testing: the best checkpoint on practice layouts. Then I compared
-it with the previous best model on 32 new layouts that neither model had flown.
+Both models trained and flew in rebuilt forest layouts that remove most of the straight paths mentioned above. The
+newest model was trained on all four bark textures; the previous best never trained on the milder low-contrast bark.
+I chose the newest model with a rule fixed before testing (the best checkpoint on practice layouts), then compared
+it with the previous best on 32 new layouts that neither model had flown.
 
 - On rich, repeated and milder low-contrast bark it finished 72 of 96 flights. The previous best finished 66.
-- Matched layout by layout, that overall difference could be chance (p = 0.44).
+- Matched layout by layout, that overall difference could be chance (p = 0.44, a check added after the test).
 - Its clearest gain is on milder low contrast: 25 against 19 of 32 (p = 0.18, not significant). There it crashed
   about once every 84 m, against 41 m for the previous best, and it flew more slowly (0.86 against 0.96 m/s).
 - Severe low contrast is still unsolved (5 and 3 of 32). A straight line flown without the camera finishes about
