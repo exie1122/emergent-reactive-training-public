@@ -62,8 +62,8 @@ I chose the newest model with a rule fixed before testing (the best checkpoint o
 it with the previous best on 32 new layouts that neither model had flown.
 
 - On rich, repeated and milder low-contrast bark it finished 72 of 96 flights. The previous best finished 66.
-- Matched layout by layout, that overall difference could be chance (p = 0.44, a check added after the test).
-- Its clearest gain is on milder low contrast: 25 against 19 of 32 (p = 0.18, not significant). There it crashed
+- Matched layout by layout, that overall difference is small enough to be chance.
+- Its clearest gain is on milder low contrast: 25 against 19 of 32, which more layouts would need to confirm. There it crashed
   about once every 84 m, against 41 m for the previous best, and it flew more slowly (0.86 against 0.96 m/s).
 - Severe low contrast is still unsolved (5 and 3 of 32). A straight line flown without the camera finishes about
   4 of 32 practice layouts per texture.
