@@ -47,6 +47,30 @@ These results apply to the historical forest layouts. A later check found straig
 generators that a controller could follow without camera input. A finish count alone cannot establish use of vision
 or memory.
 
+## Newest model (December 15, 2026)
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/december_model_dark.svg">
+  <img src="docs/figures/december_model_light.svg" width="720" alt="Successful flights out of 32 unseen forest layouts. Rich texture: newest 27, previous best 28. Repeated pattern: newest 20, previous best 19. Milder low contrast: newest 25, previous best 19. Severe low contrast: newest 5, previous best 3. A straight line flown without the camera finishes 4 of 32 practice layouts.">
+</picture>
+</p>
+
+The newest model was trained on all four bark textures. Its forest layouts were rebuilt to close the straight paths
+mentioned above. I chose it with a rule fixed before testing: the best checkpoint on practice layouts. Then I compared
+it with the previous best model on 32 new layouts that neither model had flown.
+
+- On rich, repeated and milder low-contrast bark it finished 72 of 96 flights. The previous best finished 66.
+- Matched layout by layout, that overall difference could be chance (p = 0.44).
+- Its clearest gain is on milder low contrast: 25 against 19 of 32 (p = 0.18, not significant). There it crashed
+  about once every 84 m, against 41 m for the previous best, and it flew more slowly (0.86 against 0.96 m/s).
+- Severe low contrast is still unsolved (5 and 3 of 32). A straight line flown without the camera finishes about
+  4 of 32 practice layouts per texture.
+
+Both models received exact simulated velocity, while the October policy used a velocity estimator. These numbers are
+therefore not comparable with the October benchmark. This model has not been compared with the classical controllers
+or flown with the estimator yet.
+
 ## Memory tests
 
 - The tests with hidden trunks, branched forests and falling snow found no clear benefit from memory
